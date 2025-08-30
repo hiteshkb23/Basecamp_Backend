@@ -1,0 +1,21 @@
+{
+  "name": "project_camp_backend",
+  "version": "1.0.0",
+  "description": "project management system",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "keywords": [
+    "backend",
+    "api",
+    "mongodb",
+    "node"
+  ],
+  "author": "Hitesh Kumar behera",
+  "license": "ISC",
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}
