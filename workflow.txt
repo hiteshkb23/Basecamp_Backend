@@ -1,0 +1,14 @@
+1.initializing a node based project 
+    -> run npm init ,it creates a package.json file which stores important metadata about your project 
+
+    ->in package.json ,in script change it to "dev" , so that you can run , npm run dev
+
+    ->use prettier to keep consistency in code , in cmd run the syntax then create .prettierrc (to set the rules)
+    and .prettierignore(to ignore those files)
+
+2.connet to git
+    ->use git init
+
+    ->create .gitignore
+
+    ->add and commit
