@@ -12,3 +12,9 @@
     ->create .gitignore
 
     ->add and commit
+
+3.add nodemon using the syntax and update the script in the package.json
+
+4.add env file by installing the package using the syntax in the cmd and creating a .envfile
+    you only need to import and configure the dotenv package once at the very top of your main
+    application file (e.g., server.js or app.js) and can use the variable using process.env 
