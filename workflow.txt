@@ -18,3 +18,120 @@
 4.add env file by installing the package using the syntax in the cmd and creating a .envfile
     you only need to import and configure the dotenv package once at the very top of your main
     application file (e.g., server.js or app.js) and can use the variable using process.env 
+
+5.create diff file and folder according to the need this is a basic once
+    public 
+        images
+    scr
+        controllers(for funtions)
+        db(database function)
+        middleware(when request comes and reaches server in between that we want some function)
+        model(structure of how to keep data in database)
+        route(routing information)
+        util(additional commonly used function, also can be named script/helpers)
+        validators
+*this is not a rigid folder and it can vary person to person
+
+6.express
+    ->install express using syntax in the cmd
+    
+    ->import it using import keyword
+
+    ->create an instance of express()
+
+    ->this object have vairous methods and functionlities
+
+7.download postman 
+
+8.add middleware to handle cors issue
+    what is the issue is in notes(copy),to solve this in Express use the cors middleware package.
+    
+    ->install cors package
+    ->app.use(cors()) ,in expess you can add your configuration
+
+9.for a request from the client, server can send either a response or error 
+    these response and error must be standardized , for error we have built-in error class which we can use
+    for response we have to design by ourself
+
+10.add a constant.js file to keep sensitive data like roles,tasks names which eliminate 
+    ->typo
+    ->make them easily configurable
+    ->readable and maintainable
+
+11.install mongoose , then in a file import, create an function so you can export and use efficiently
+
+12.connect to mongoDB
+    ->upadate the mongo_url in env with the link form connect in mongodb atlas
+    ->change the password and username in the link with the password and username specified in the
+    database access column in mongodb atlas
+    ->in the main file(index.js) where the server is listening to the port , change it to listen only when
+    connected to the database
+
+13.write the code for healthcheck
+    ->create a function in controller 
+    ->in routes create a file , import the function ans assign it to a instance of router
+    ->in app assign that whenever a request comes in /api/v1/healthcheck this url router will handle it
+
+14.add wrapper around the healthcheck function to avoid writing try catch block for every asynchronous funtion
+
+15.create a user.model.js file in model and create a schema by adding the varios type of data that will be stored
+    ex. username, email, fullname, password .....(also you have import schema and export the object)
+    ->then add prehook hash the password using bcrypt
+
+    ->add methods like checking is password correct
+
+16.add create tokens functions in the user.model.js file and add token secret and expiry in env
+    ->create fn for access token
+
+    ->create fn for refresh token
+
+    ->create fn for temporary token
+
+17.write the function for creating the content of email for emailverification and forgot password, using mailgen
+    write a function to send email using mailgen to create the email and nodemailer to send the emial
+
+18.to register a user
+    ->take some data
+    ->validate the data
+    ->check in db if user already exists
+    ->saved the new user (AT,RT,GT,sendmail)
+    ->user verification => email
+    ->send response back to the request
+
+//conroller --> routes --> app.js
+
+19.to validate the the email and password , we need validators to set the rules and middleware to extract the error
+    ->write the validator using express-validator
+
+    ->write the middleware function using express-validator
+
+    ->attach both to the route
+
+20.write the login code
+    ->take data from user
+    ->validate
+    ->if user exists
+    ->if password is correct
+    ->generate tokens
+    ->send token in cookies
+write validator and use same middleware and then attach these to the login route 
+
+21.write middleware for checking the accesstoken 
+
+22.write the logout controller and attack to route along with verify token middleware
+
+23.write the controllers for the following
+    ->get current user
+    ->verify email
+    ->resend verifying email
+    ->refresh token
+    ->forgot password
+    ->reset password
+    ->change password
+
+24.write validator for controller where input is being taken
+    ->forgot password
+    ->reset password
+    ->change password
+
+25.attach the validator and controller to the respective routes
